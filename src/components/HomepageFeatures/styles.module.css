@@ -17,18 +17,143 @@
  */
 
 .blueprints {
-  display: flex;
-  align-items: wrap;
-  padding: 3rem 5rem;
-  width: 100%;
-  justify-content: space-evenly;
+  --bp-purple: #452062;
+  --bp-cyan: #13a4eb;
+  --bp-accent: #452062;
+  --bp-archived: #565a61;
+  --bp-archived-text: #565a61;
+  --bp-tint: #f6f1fa;
+  --bp-line: var(--ifm-color-emphasis-200);
+  --bp-muted: var(--ifm-color-emphasis-700);
+  padding: 3rem 0 4rem;
 }
 
-.col {
-  flex: 0 0 calc(33.333% - 1em);
-  margin-right: 1em;
-  padding: 1;
- }
+[data-theme='dark'] .blueprints {
+  --bp-accent: #d3bdea;
+  --bp-archived-text: #b4b8be;
+  --bp-tint: rgba(211, 189, 234, 0.07);
+  --bp-line: var(--ifm-color-emphasis-300);
+}
+
+/* Sections ---------------------------------------------------------------- */
+
+.section + .section {
+  margin-top: 3.5rem;
+}
+
+.sectionHead {
+  max-width: 46rem;
+  margin: 0 auto 2rem;
+  text-align: center;
+}
+
+.sectionTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 0.5rem;
+  font-size: 1.75rem;
+  color: var(--bp-accent);
+}
+
+.count {
+  min-width: 1.9em;
+  padding: 0.2em 0.55em;
+  border-radius: 999px;
+  background: var(--bp-tint);
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.sectionIntro {
+  margin: 0;
+  color: var(--bp-muted);
+}
+
+.sectionIntro a {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Every section after the first is set apart by a dashed rule. */
+.section + .section .sectionHead {
+  max-width: none;
+  padding-top: 3rem;
+  border-top: 2px dashed var(--bp-line);
+}
+
+.section + .section .sectionIntro {
+  max-width: 46rem;
+  margin: 0 auto;
+}
+
+.section_archived .sectionTitle {
+  color: var(--bp-archived-text);
+}
+
+.section_archived .count {
+  background: var(--ifm-color-emphasis-200);
+}
+
+/* Cards ------------------------------------------------------------------- */
+
+.grid {
+  --bp-columns: 3;
+  --bp-gap: 1.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--bp-gap);
+}
+
+@media screen and (max-width: 996px) {
+  .grid {
+    --bp-columns: 2;
+  }
+}
+
+@media screen and (max-width: 640px) {
+  .grid {
+    --bp-columns: 1;
+  }
+}
+
+.card {
+  display: flex;
+  flex: 0 0 calc((100% - (var(--bp-columns) - 1) * var(--bp-gap)) / var(--bp-columns));
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--bp-line);
+  border-radius: 14px;
+  background: var(--ifm-card-background-color);
+  text-align: center;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.card:hover {
+  box-shadow: 0 14px 28px -16px rgba(69, 32, 98, 0.55);
+  transform: translateY(-2px);
+}
+
+.cardHead {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 1rem 1.25rem;
+  text-decoration: none;
+}
+
+.cardHead:hover {
+  text-decoration: none;
+}
+
+.cardHead:focus-visible,
+.quicklink:focus-visible {
+  outline: 3px solid var(--bp-cyan);
+  outline-offset: -3px;
+}
 
 .blueprintSvg {
   height: 100px;
@@ -36,30 +161,198 @@
   padding: 1.5rem;
 }
 
-
-.blueprintBox {
-  background-color: #452062;
-  border-radius: 10px ;
-  transition: 'box-shadow 0.3s ease';
+.blueprintTitle {
+  margin: -1.5em 0 0.6em;
+  font-size: 1.5em;
+  font-weight: bold;
+  line-height: 1.1em;
 }
 
-.blueprintLink {
-  color: #452062;
+.cardBody {
+  flex: 1;
+  padding: 1.1rem 1.25rem 0;
+}
+
+.description {
+  margin: 0 0 1.1rem;
+  font-size: 0.95rem;
+}
+
+/* Standard: solid, carries the project logo. */
+.card_standard .cardHead {
+  background: var(--bp-purple);
+}
+
+.card_standard .blueprintTitle {
+  color: var(--bp-cyan);
+}
+
+/* Associated: outlined, no project logo. */
+.card_associated {
+  border: 2px dashed var(--bp-accent);
+}
+
+.card_associated .cardHead {
+  background: var(--bp-tint);
+  border-bottom: 2px dashed var(--bp-line);
+}
+
+.card_associated .blueprintTitle {
+  margin-top: 0;
+  color: var(--bp-accent);
+}
+
+/* Archived: greyed out, keeps the project logo. */
+.card_archived .cardHead {
+  background: var(--bp-archived);
+}
+
+.card_archived .blueprintSvg {
+  filter: grayscale(1);
+  opacity: 0.7;
+}
+
+.card_archived .blueprintTitle {
+  color: #e6e8eb;
+}
+
+.card_archived .description {
+  color: var(--bp-muted);
+}
+
+.card_archived .quicklink,
+.card_archived .quicklink:hover {
+  color: var(--bp-archived-text);
+}
+
+.card_archived .quicklink:hover {
+  border-color: var(--bp-archived-text);
+  background: var(--ifm-color-emphasis-100);
+}
+
+.card_archived:hover {
+  box-shadow: 0 14px 28px -16px rgba(40, 42, 46, 0.55);
+}
+
+.associatedMark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  margin: 1.5rem 0 0.9rem;
+  border: 2px dashed var(--bp-accent);
+  border-radius: 50%;
+  color: var(--bp-accent);
+  font-size: 1.6rem;
+}
+
+.facts {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0 0 1.1rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: 10px;
+  background: var(--bp-tint);
+  font-size: 0.85rem;
+  text-align: left;
+}
+
+.facts div {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.facts dt {
+  flex: 0 0 5.5rem;
+  color: var(--bp-muted);
+  font-weight: 600;
+}
+
+.facts dd {
+  margin: 0;
+  font-weight: 600;
+  color: var(--bp-accent);
+}
+
+/* Badges ------------------------------------------------------------------ */
+
+.icon {
+  flex: none;
+  width: 1.15em;
+  height: 1.15em;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  padding: 0.3em 0.8em 0.3em 0.55em;
+  border: 1.5px solid transparent;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.badge_standard {
+  background: #fff;
+  color: var(--bp-purple);
+}
+
+.badge_associated {
+  border-style: dashed;
+  border-color: currentColor;
+  color: var(--bp-accent);
+}
+
+.badge_archived {
+  border-color: rgba(255, 255, 255, 0.65);
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+}
+
+/* Quicklinks -------------------------------------------------------------- */
+
+.quicklinks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0 1.25rem 1.25rem;
+}
+
+.quicklink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  padding: 0.4em 0.85em;
+  border: 1px solid var(--ifm-color-emphasis-400);
+  border-radius: 8px;
+  color: var(--bp-accent);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.quicklink:hover {
+  border-color: var(--bp-accent);
+  background: var(--bp-tint);
+  color: var(--bp-accent);
   text-decoration: none;
 }
 
-.blueprintTitle {
- color: #13a4eb;
-  margin-top: -1.5em;
-  font-size: 1.5em;
-  font-weight: bold;
-  line-height: 1em;
+.quicklinkPrimary,
+.quicklinkPrimary:hover {
+  border-color: var(--bp-purple);
+  background: var(--bp-purple);
+  color: #fff;
 }
 
-
-.blueprintLabel {
-  color: #fff;
-   font-size: 1em;
-   line-height: 1em;
-   padding-bottom: 1em;
- }
+.quicklinkPrimary:hover {
+  filter: brightness(1.25);
+}
